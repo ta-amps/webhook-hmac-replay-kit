@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "webhook-hmac-replay-kit"
+version = "0.1.0"
+description = "Pure-Python constant-time HMAC webhook signer/verifier for Stripe, GitHub, Slack, and Shopify with key rotation, timestamp skew checks, JSON re-serialization diagnostics, and a bounded O(1) replay-nonce store."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "ta-amps" }]
+keywords = ["webhook", "hmac", "stripe", "github", "slack", "shopify", "replay-protection", "security"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Topic :: Security :: Cryptography",
+]
+
+[project.scripts]
+webhook-hmac-replay-kit = "webhook_hmac_replay_kit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["webhook_hmac_replay_kit*"]
